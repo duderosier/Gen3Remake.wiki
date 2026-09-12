@@ -1,5 +1,3 @@
-FAQ
-
 **Where do I get the ROM?** Not from here. You must supply your own legally obtained Pokémon Emerald (USA/Europe) ROM, game code `BPEE`.
 
 **Nothing happens when I share the ROM to the app.** Check the file is a raw `.gba` (not a `.zip` or `.7z`). If it still fails, copy it into `Android/data/<app id>/files/save/gen3_engine/` with a file manager and relaunch.

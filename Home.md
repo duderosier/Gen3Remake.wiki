@@ -17,13 +17,19 @@ registered, so a mod can add to or override anything the built-in quest layer do
 
 | Platform | `<save dir>` |
 |---|---|
-| Android | `Android/data/<app id>/files/save/gen_3_remake/` (also shown in the in-game ROM picker) |
-| Windows | `%APPDATA%\LOVE\gen_3_remake\` |
-| Linux | `~/.local/share/love/gen_3_remake/` |
-| macOS | `~/Library/Application Support/LOVE/gen_3_remake/` |
+| Android | `Android/data/com.dustin.gen3remake/files/save/gen3_engine/` (created on first launch) |
+| Windows | `%APPDATA%\LOVE\gen3_engine\` |
+| Linux | `~/.local/share/love/gen3_engine/` |
+| macOS | `~/Library/Application Support/LOVE/gen3_engine/` |
+
+Easier than copying by hand — the launcher's **MODS** panel (the ROM-select screen):
+- **Android:** share / "Open with" a mod `.zip` to Gen 3 Remake, or copy the zip into the save dir and tap **IMPORT MOD .ZIP**.
+- **Desktop:** drag a mod `.zip` or folder onto the window, or use **IMPORT MOD .ZIP**.
+- Each installed mod has an ON/OFF switch there (saved in `mods_state.lua`). Changes apply on the next game start.
+- A mod zip holds `mod.lua` at its root or inside one top-level folder.
 
 - Mods load in **alphabetical order**. Prefix with `00_`, `10_` … to control priority.
-- Put an empty file named `disabled` in a mod folder to skip it.
+- Toggle mods from the launcher's MODS panel, or put an empty file named `disabled` in a mod folder.
 - Errors are printed to the console / logcat as `[mod] <name>: <error>` and never crash the game.
 
 ## 2. Entry point
@@ -58,7 +64,8 @@ Everything is keyed the way the ROM keys it:
 - **`group`, `map`** — the map's group & index from pokeemerald (`MAP_ROUTE101` = group 0, map 16; `MAP_LITTLEROOT_TOWN` = 0, 9). Any pret map list or the in-game debug HUD (`Group / Map / Pos`) gives them.
 - **`localId`** — the NPC's `local_id` in that map's `map.json` object_events (1-based, matches pret).
 - **Flags / vars** — pret's numeric ids (`FLAG_*`, `VAR_*`), e.g. `0x4050` = `VAR_LITTLEROOT_INTRO_STATE`.
-- **Species / items / moves** — pret's numeric ids (`SPECIES_PIKACHU` = 25, `ITEM_POTION` = 13).
+- **Species / items / moves** — pret's numeric ids (`SPECIES_PIKACHU` = 25, `SPECIES_POOCHYENA` = 286, `ITEM_POTION` = 13). Hoenn species use pret's internal numbers (277+), not national dex numbers.
+- A complete worked example lives in `docs/example_mods/kanto_welcome/` (wild table, dialogue, gift event).
 
 ## 4. Registration API (`api.quest`)
 
@@ -127,7 +134,7 @@ W.setArea(0, 16, "land", {                       -- ROUTE 101 grass
     encounterRate = 30,
     mons = {                                     -- 12 slots, same order as the ROM
         { species = 25, minLevel = 4, maxLevel = 5 },   -- PIKACHU
-        { species = 261, minLevel = 2, maxLevel = 3 },  -- POOCHYENA
+        { species = 286, minLevel = 2, maxLevel = 3 },  -- POOCHYENA (pret internal id, not the national dex number)
         -- ...10 more
     },
 })

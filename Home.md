@@ -23,11 +23,12 @@ registered, so a mod can add to or override anything the built-in quest layer do
 | macOS | `~/Library/Application Support/LOVE/gen3_engine/` |
 
 Easier than copying by hand — the launcher's **MODS** panel (the ROM-select screen):
-- **Android:** share / "Open with" a mod `.zip` to Gen 3 Remake, or copy the zip into the save dir and tap **IMPORT MOD .ZIP**.
+- **Android:** share / "Open with" a mod `.zip` to Gen 3 Remake (app closed or open -- it installs on the next launcher screen), or copy the zip into the save dir and tap **IMPORT MOD .ZIP** (the picker's "App Save" tab).
 - **Desktop:** drag a mod `.zip` or folder onto the window, or use **IMPORT MOD .ZIP**.
 - Each installed mod has an ON/OFF switch there (saved in `mods_state.lua`). Changes apply on the next game start.
 - A mod zip holds `mod.lua` at its root or inside one top-level folder.
 
+- Install: drop a mod `.lua` or a `.zip` containing `mod.lua` onto the game window (desktop) or use the in-game importer; or copy it into `mods/` by hand.
 - Mods load in **alphabetical order**. Prefix with `00_`, `10_` … to control priority.
 - Toggle mods from the launcher's MODS panel, or put an empty file named `disabled` in a mod folder.
 - Errors are printed to the console / logcat as `[mod] <name>: <error>` and never crash the game.

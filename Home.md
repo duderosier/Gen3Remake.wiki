@@ -28,6 +28,10 @@ Easier than copying by hand — the launcher's **MODS** panel (the ROM-select sc
 - Each installed mod has an ON/OFF switch there (saved in `mods_state.lua`). Changes apply on the next game start.
 - A mod zip holds `mod.lua` at its root or inside one top-level folder.
 
+> **Try it now:** download the example mod **[kanto_welcome.zip](../raw/main/docs/kanto_welcome.zip)** and import it from the MODS panel.
+> It adds PIKACHU and EEVEE to Route 101's grass, new lines for the man in Littleroot Town, and 5 POKé BALLS
+> the first time you enter Route 101. Every line of its `mod.lua` is commented.
+
 - Install: drop a mod `.lua` or a `.zip` containing `mod.lua` onto the game window (desktop) or use the in-game importer; or copy it into `mods/` by hand.
 - Mods load in **alphabetical order**. Prefix with `00_`, `10_` … to control priority.
 - Toggle mods from the launcher's MODS panel, or put an empty file named `disabled` in a mod folder.
@@ -66,7 +70,7 @@ Everything is keyed the way the ROM keys it:
 - **`localId`** — the NPC's `local_id` in that map's `map.json` object_events (1-based, matches pret).
 - **Flags / vars** — pret's numeric ids (`FLAG_*`, `VAR_*`), e.g. `0x4050` = `VAR_LITTLEROOT_INTRO_STATE`.
 - **Species / items / moves** — pret's numeric ids (`SPECIES_PIKACHU` = 25, `SPECIES_POOCHYENA` = 286, `ITEM_POTION` = 13). Hoenn species use pret's internal numbers (277+), not national dex numbers.
-- A complete worked example lives in `docs/example_mods/kanto_welcome/` (wild table, dialogue, gift event).
+- A complete worked example: **[kanto_welcome.zip](../raw/main/docs/kanto_welcome.zip)** (wild table, dialogue, gift event).
 
 ## 4. Registration API (`api.quest`)
 

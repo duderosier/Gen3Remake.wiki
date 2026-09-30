@@ -1,45 +1,87 @@
-# Suggested extra wiki page: FAQ
+# FAQ
 
-### The ROM
+## The ROM
 
-**Where do I get the ROM?** Not from here, and please don't ask in Issues — those get locked. You supply your own legally obtained Pokémon Emerald (USA/Europe) ROM, game code `BPEE`.
+**Where do I get the ROM?**
+Not here. You provide your own Pokémon Emerald (USA/Europe) ROM, game code `BPEE`. Requests for ROMs in Issues are
+closed without reply.
 
-**Which ROMs work?** Emerald only — `BPEE` (USA/Europe) is the verified target; `BPES`/`BPEJ`/`BPEP` are partially handled. Ruby, Sapphire, FireRed, LeafGreen and ROM hacks are not supported — the engine reads Emerald's specific offsets. A patched or trimmed Emerald ROM will usually load and then break in odd places.
+**Which ROMs work?**
+Pokémon Emerald `BPEE` (USA/Europe) is the supported version. Ruby, Sapphire, FireRed, LeafGreen, other languages,
+and ROM hacks are not supported. A patched or trimmed Emerald ROM may load and then misbehave.
 
-**Is the ROM stored or uploaded anywhere?** No. It's read from the path you pick, in place, every boot. Nothing derived from it is written out in a shareable form and nothing leaves your device.
+**Is my ROM uploaded or copied anywhere?**
+No. It is read from your device every time the game starts. Nothing leaves your device.
 
-**Nothing happens when I share the ROM to the app.** Check the file is a raw `.gba`, not a `.zip` or `.7z`. If it still fails, copy it into `Android/data/<app id>/files/save/gen3_engine/` with a file manager and relaunch.
+**I shared the ROM to the app on Android and nothing happened.**
+Make sure it's a plain `.gba` file, not a `.zip` or `.7z`. You can also tap **SELECT ROM FILE** in the launcher and
+pick it directly.
 
-### Saves, mods, updates
+**The iPhone app doesn't see my ROM.**
+Open the app once so its folder is created, then copy the `.gba` into **Files → On My iPhone → Gen 3 Remake** and
+reopen the app.
 
-**Where are my saves?** Android: `Android/data/<app id>/files/save/gen3_engine/`. Windows: `%APPDATA%\LOVE\gen_3_remake\`. Linux: `~/.local/share/love/gen3_engine/`. macOS: `~/Library/Application Support/LOVE/gen3_engine/`.
+## Saves, updates, iPhone
 
-**Can I use my demo save later?** Yes — demo saves are tagged and a full build will read them.
+**Where are my saves and mods?**
 
-**Will updates wipe my save?** No; saves live outside the app package. On Android you must install updates with the same signing key, so use the APKs from Releases rather than a rebuild from elsewhere.
+| Platform | Folder |
+|---|---|
+| Android | `Android/data/com.dustin.gen3remake/files/save/gen3_engine/` |
+| iPhone / iPad | App-internal; ROMs and mods go in **Files → On My iPhone → Gen 3 Remake** |
+| Windows | `%APPDATA%\LOVE\gen3_engine\` |
+| macOS | `~/Library/Application Support/LOVE/gen3_engine/` |
+| Linux | `~/.local/share/love/gen3_engine/` |
 
-**How do I install a mod?** Drop the mod `.lua` or a `.zip` containing `mod.lua` onto the game window (desktop) or use the in-game importer, or copy it into the `mods/` folder yourself.
+**Will updating erase my save?**
+No. Install the new version over the old one. On Android, always use the APKs from Releases — a build from somewhere
+else can't install over yours.
 
-**My mod doesn't load.** Mods are read once at boot, so restart. Check the path is `mods/<name>/mod.lua` and watch the console / `adb logcat -s SDL/APP` for `[mod] <name>: <error>`.
+**Will my demo save work in later versions?**
+Yes. Saves are kept and read by newer versions.
 
-### Scope
+**My iPhone app stopped opening.**
+Apps installed with a free Apple Account expire after 7 days. Connect **LocalDevVPN**, open **SideStore**, and tap
+**Refresh All**. Your save is untouched.
 
-**How far does the demo go?** Littleroot, Oldale, Routes 101–104, Petalburg, Petalburg Woods, Rustboro City and the first badge, plus Route 116 / Rusturf Tunnel. Leaving that area shows "The DEMO ends here."
+**SideStore can't install or refresh.**
+LocalDevVPN isn't connected. For "pairing file" errors, run iloader again → **Manage Pairing File** → **Place**.
 
-**Why does it stop there?** Demo scope, not an engine limit — the engine runs further internally. Contests, Secret Bases, Battle Frontier, link features and the post-game are genuinely not implemented.
+**Why 64-bit only?**
+The release is built for 64-bit devices. Older 32-bit Android phones can't run it.
 
-**Will there be a full release?** That's the direction. No date, no promises.
+## Mods
 
-**Is the source public?** No. Releases ship stripped LuaJIT bytecode; the mod API is the supported extension surface.
+**How do I install a mod?**
+Use **IMPORT MOD .ZIP** in the launcher's **MODS** panel. On Android you can also share the `.zip` to the app; on
+desktop, drag it onto the window. See [Modding](Modding).
 
-**Why 64-bit only?** The release bytecode is built on a 64-bit host and won't load on 32-bit ARM. The APK is `arm64-v8a`.
+**My mod doesn't show up or doesn't do anything.**
+Check that it's switched **ON** in the MODS panel, then start (or continue) a game — mods are loaded at game start.
+Errors are printed to the console as `[mod] <name>: <error>`.
 
-### Legal
+## The demo
 
-**Is this legal?** The engine ships no Nintendo assets and reads a ROM you already own. It's non-commercial and unaffiliated with Nintendo, Creatures Inc. or GAME FREAK. Whether your particular ROM is lawful where you live is on you — see DISCLAIMER.md.
+**How far does it go?**
+From Littleroot Town to Slateport City, including Rustboro and Dewford Gyms. It ends when you deliver the Devon
+Goods to Capt. Stern. Leaving the demo area shows "The DEMO ends here."
 
-**Can I donate / can I sell a build?** No, and no. The project takes no money by design, and the LICENSE forbids redistributing the engine or bytecode. Mods you write are yours.
+**Will there be a full release?**
+That's the goal. There's no date.
 
-**Can I re-upload the APK to another site / mirror it?** No — link to the Releases page. Re-hosted copies can't be updated, verified, or pulled if something's wrong, and it's against the LICENSE.
+**Is the source code available?**
+No. The mod system is the supported way to change the game.
 
-**Can I stream or make videos of it?** Yes. A link back is appreciated, and please don't link ROM sources in the description.
+## Legal
+
+**Is this legal?**
+The engine contains no Nintendo, Game Freak, or Creatures material and reads a ROM you already own. It's a
+non-commercial fan project with no affiliation to those companies. Whether your ROM is lawful where you live is your
+responsibility — see [DISCLAIMER](../blob/main/DISCLAIMER.md).
+
+**Can I donate, sell, or re-upload it?**
+No donations are accepted, and the [LICENSE](../blob/main/LICENSE) doesn't allow selling or re-hosting the game.
+Please link to the Releases page instead. Mods you write are yours.
+
+**Can I stream it or make videos?**
+Yes. A link back is appreciated — please never link ROM sources.
